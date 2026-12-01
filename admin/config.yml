@@ -32,6 +32,7 @@ collections:
     extension: md
     format: frontmatter
     fields:
+      - { name: layout, label: Layout, widget: hidden, default: layout.njk }
       - { label: Title, name: title, widget: string }
       - { label: Date, name: date, widget: datetime }
       - { label: Description, name: description, widget: text, required: false }
