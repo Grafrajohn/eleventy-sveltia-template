@@ -1,7 +1,7 @@
 {
-  "name": "eleventy-bootstrap-starter",
+  "name": "eleventy-sveltia-bootstrap-starter",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
   "scripts": {
     "build": "eleventy",
