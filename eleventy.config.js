@@ -7,6 +7,7 @@ export default function (eleventyConfig) {
 		"./src/robots.txt": "/robots.txt",
 		"./src/sitemap.xml": "/sitemap.xml"
   });
+  
   eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
   eleventyConfig.addFilter("readableDate", (date) =>
     new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" }).format(date)
