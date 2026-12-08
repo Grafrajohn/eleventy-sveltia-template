@@ -6,11 +6,12 @@ permalink: /posts/index.html
 ---
 <section class="container py-5">
   <div class="row justify-content-center">
-    <div class="col-lg-8">
+    <div class="col-12 col-md-8">
       <h1 class="h2">Posts</h1>
       {% if collections.posts | length %}
         <div class="mt-4">
           {% for post in collections.posts | reverse %}
+            {% if post.data.published %}
             <article class="border-bottom py-4">
               <p class="text-body-secondary small mb-2">
                 <time datetime="{{ post.date | htmlDate }}">{{ post.date | readableDate }}</time>
@@ -19,12 +20,25 @@ permalink: /posts/index.html
               {% if post.data.description %}
                 <p class="text-body-secondary mb-0">{{ post.data.description | escape }}</p>
               {% endif %}
+              {% endif %}
             </article>
           {% endfor %}
         </div>
       {% else %}
         <p class="text-body-secondary mt-4">No posts yet.</p>
       {% endif %}
-    </div>
+      </div>
+      <div class="col-12 col-md-4 p-0 pt-5">
+        <h3>Social Media</h3>
+        <p>My social media feeds</p>
+        <p><a href="https://x.com/LibDemGraham">Twitter/X</a></p>
+        <p><a href="https://www.facebook.com/GrahamLibDemsEastYorks">Facebook</a></p>
+        <div class="p-4 mt-5 border-top">
+          <h3>Tag List</h3>
+          <p>
+            {% include 'tagslist.njk' %}
+          </p>
+        </div>
+      </div>
   </div>
 </section>
