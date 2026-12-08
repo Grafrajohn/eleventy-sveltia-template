@@ -1,0 +1,15 @@
+---
+layout: layout.njk
+title: All tags
+description: List of all tags for Graham Johnson, Beverley Town Councillor
+---
+{% for tag in collections.postTags %}
+  {% set tagUrl %}/tags/{{ tag.tagName | slug }}/{% endset %}
+  <p>
+  <a href="{{ '/tags/' | url }}{{ tag.tagName | slug }}" class="btn btn-outline-secondary btn-sm me-2">{{ tag.tagName }}
+    <span class="ms-1">
+    {{ tag.tagCount }}
+    </span>
+  </a>
+  </p>
+{% endfor %}

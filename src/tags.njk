@@ -1,0 +1,21 @@
+---
+layout: layout.njk
+pagination:
+  data: collections.postTags
+  size: 1
+  alias: tag
+permalink: /tags/{{ tag.tagName | slug }}/index.html
+eleventyComputed:
+  title: "Posts tagged {{ tag.tagName }}"
+---
+{% block content %}
+  <h1>{{ title | escape }}</h1>
+  <ul>
+    {% for post in collections.posts | reverse %}
+      {% if post.data.published and tag.tagName in post.data.tags %}
+        <li><a href="{{ post.url | url | escape }}">{{ post.data.title | escape }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p>See <a href="{{ '/taglist/' | url }}">all tags</a>.</p>
+{% endblock %}
